@@ -6,7 +6,7 @@ import { jsPDF } from "jspdf";
 import Modal from "../../components/common/Modal";
 import { categoryMap } from "../data/branding";
 import { showMessage } from "../../components/common/CusToast";
-import certificateTemplate from "../../public/certificate/Copy of thanfus certificate (2).png";
+import certificateTemplate from "../../public/certificate/thanfus-certificate.jpeg";
 
 type CertificateResult = {
   id?: string | number;
@@ -123,7 +123,7 @@ async function renderCertificate(program: CertificateProgram, winner: Certificat
       { text: template.place.toUpperCase() + " PRIZE", highlight: true },
       { text: "in" },
       { text: programName, highlight: true },
-      { text: "at THANAFUS 2026 – STATE LEVEL MADRASAH ARTS & LITERARY FEST, organized by Dakshina Kerala Lajnatul Muallimeen State Committee." },
+      { text: "at THANAFUS 2026 – STATE LEVEL MADRASA ARTS & LITERARY FEST, organized by Dakshina Kerala Lajnatul Muallimeen State Committee." },
     ],
     [
       { text: "Your outstanding performance, dedication and achievement are highly appreciated. We wish you continued success and excellence in all your future endeavours." },
