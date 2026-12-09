@@ -12,6 +12,7 @@ type CertificateResult = {
   id?: string | number;
   student?: string;
   campus?: string;
+  district?: string;
   rank?: string | number;
   grade?: string;
   code?: string;
@@ -108,25 +109,31 @@ async function renderCertificate(program: CertificateProgram, winner: Certificat
       : text;
   };
   const name = displayLabel(String(winner.student || "Participant"));
-  const team = displayLabel(String(winner.campus || "Team"));
+  const district = displayLabel(String(winner.district || winner.campus || "District"));
+  const grade = String(winner.grade || "N/A").trim().toUpperCase();
+  const category = String(categoryMap[String(program.category || "")] || program.category || "").toUpperCase();
   const programName = displayLabel(String(program.name || "Competition"));
 
   type TextRun = { text: string; highlight?: boolean };
   type TextWord = TextRun & { width: number; gap: number };
   const paragraphs: TextRun[][] = [
     [
-      { text: "This certificate is proudly presented to" },
+      { text: "This is to certify that" },
       { text: name, highlight: true },
       { text: "of" },
-      { text: team, highlight: true },
-      { text: "in recognition of securing" },
+      { text: district, highlight: true },
+      { text: "has secured the" },
       { text: template.place.toUpperCase() + " PRIZE", highlight: true },
+      { text: "with" },
+      { text: grade + " GRADE", highlight: true },
       { text: "in" },
       { text: programName, highlight: true },
-      { text: "at THANAFUS 2026 – STATE LEVEL MADRASA ARTS & LITERARY FEST, organized by Dakshina Kerala Lajnatul Muallimeen State Committee." },
+      { text: "under the" },
+      { text: category + " Category", highlight: true },
+      { text: "at THANAFUS 2026 – State Level Madrasah Arts & Literary Fest, organized by the Dakshina Kerala Lajnathul Muallimeen State Committee." },
     ],
     [
-      { text: "Your outstanding performance, dedication and achievement are highly appreciated. We wish you continued success and excellence in all your future endeavours." },
+      { text: "Your outstanding performance, dedication, and achievement are highly appreciated. We wish you continued success and excellence in all your future endeavours." },
     ],
   ];
 
@@ -286,7 +293,7 @@ function CertificateModal({ data, close }: { data: { program: CertificateProgram
         </div>
 
         <p className="mb-4 text-sm text-gray-500">
-          Both prizes use the achievement certificate with the winner, madrasa, prize and competition in paragraph form. Both prizes are A5. Choose an image, PDF, or direct print.
+          Both prizes use the achievement certificate with the winner, district, prize, grade, event and category in paragraph form. Both prizes are A5. Choose an image, PDF, or direct print.
         </p>
 
         <div className="space-y-3">
